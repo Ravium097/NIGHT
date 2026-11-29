@@ -1,0 +1,1 @@
+import{readFileSync,writeFileSync,readdirSync}from'node:fs';import{createHash}from'node:crypto';const revision=createHash('sha256').update(readdirSync('dist/assets').sort().join()).update(readFileSync('dist/manifest.webmanifest')).digest('hex').slice(0,12);writeFileSync('dist/sw.js',readFileSync('public/sw.js','utf8').replace("night-v1",'night-'+revision));
